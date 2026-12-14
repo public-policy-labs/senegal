@@ -6,6 +6,8 @@ Partie de [Public Policy Lab](https://github.com/public-policy-labs) : moteur et
 
 État (16/12/2026) : adaptateur migré (paquet `public_policy_lab_senegal`, voir ci-dessous).
 
+Instance : en ligne depuis le 16/12/2026 sur https://lab-senegal.tax-benefit.org (connexion Keycloak, rôle `lab-senegal-lecteur`), déployée par [public-policy-labs/deploy](https://github.com/public-policy-labs/deploy) (`pays/senegal`).
+
 ## Adaptateur pays
 
 Le paquet `public_policy_lab_senegal` déclare le pays `senegal` auprès d'[openfisca-policy-app](https://github.com/public-policy-labs/openfisca-policy-app)
