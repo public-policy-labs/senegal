@@ -59,7 +59,7 @@ def test_reforme_tva(legislation):
 
 
 def test_cle_de_cache(monkeypatch):
-    monkeypatch.setattr(COUNTRY, "_fingerprint", "empreinte-factice")
+    monkeypatch.setattr(COUNTRY, "_fingerprints", {COUNTRY.survey_year: "empreinte-factice"})
     options = COUNTRY.default_options()
     assert options == Options(year=2011)
     reference = cache_key(COUNTRY.cache_content(options, {}))
@@ -76,7 +76,7 @@ def test_reclassements_du_rail_legal(monkeypatch):
     assert COUNTRY.overrides(Options(variant="taxeineq", year=2011)) == ()
     with pytest.raises(ValueError, match="Variante inconnue"):
         COUNTRY.overrides(Options(variant="wb", year=2011))
-    monkeypatch.setattr(COUNTRY, "_fingerprint", "empreinte-factice")
+    monkeypatch.setattr(COUNTRY, "_fingerprints", {COUNTRY.survey_year: "empreinte-factice"})
     assert cache_key(COUNTRY.cache_content(Options(year=2011), {})) != cache_key(
         COUNTRY.cache_content(Options(variant="taxeineq", year=2011), {}))
 
